@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "pack.tacz_nightops.name",
   "desc": "pack.tacz_nightops.desc",
-  "license": "MIT",
+  "license": "CC-BY-NC-4.0",
   "authors": [
-    "Yeti"
+    "vtlinneverdie-max"
   ],
   "date": "2026-12-01",
-  "url": "https://github.com/"
+  "url": "https://github.com/vtlinneverdie-max/tacz-night-ops"
 }

@@ -9,7 +9,7 @@
 ## ✦ 新增戰術配件 (Features)
 
 ### 1. 戰術槍燈系列（安裝於雷射導軌槽 `"type": "laser"`）
-透過 `#tacz:ar_laser` 與 `#tacz:pistol_laser` 標籤自動支援幾乎所有原版與第三方槍包步槍、衝鋒槍、霰彈槍與手槍。採用 **12 邊形正圓筒立體建模**，且光束與燈頭強光直接綁定於槍身配件骨骼，檢視武器、換彈與瞄準皆會隨槍口同步移動。
+透過 `#tacz:ar_laser` 與 `#tacz:pistol_laser` 標籤自動支援幾乎所有原版與第三方槍包步槍、衝鋒槍、霰彈槍與手槍。採用**正八邊形圓筒立體建模**，緊貼導軌不擋視野，且光束與燈頭強光直接綁定於槍身配件骨骼，檢視武器、換彈與瞄準皆會隨槍口同步移動。
 
 * **M600 戰術手電筒 (`tacz_nightops:tactical_flashlight`) —— 標準常亮版**
   * 僅具備常亮開關功能（預設 **`H` 鍵**），無爆閃能力，造價較輕量。
@@ -44,16 +44,26 @@
 
 ---
 
+## 📥 下載與安裝 (Download & Installation)
+
+1. 前往本專案的 **[Releases 頁面](https://github.com/vtlinneverdie-max/tacz-night-ops/releases)** 下載最新版本的 `tacz_nightops-forge-1.20.1-1.0.0.jar`。
+2. 將 `.jar` 放入 `.minecraft/mods/` 資料夾（需搭配 **Minecraft 1.20.1 Forge** 與 **TaCZ `1.1.4+`**）。
+
+---
+
 ## 📦 開發與編譯環境 (Building from Source)
 
 ```bash
 ./gradlew build
 ```
 
-編譯完成的可發佈模組位於 `build/libs/tacz_nightops-forge-1.20.1-1.0.0.jar`，直接放入 `.minecraft/mods/`（需搭配 TaCZ `1.1.4+`）即可遊玩。
+編譯完成的可發佈模組位於 `build/libs/tacz_nightops-forge-1.20.1-1.0.0.jar`。
 
 ---
 
-## 📄 License
+## 📄 授權條款 (License)
 
-Licensed under the [MIT License](./LICENSE).
+本專案採用 **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](./LICENSE)**（創用 CC 姓名標示-非商業性 4.0 國際）授權：
+* ✅ **可以自由下載、使用、分享與納入整合包**
+* ✅ **必須註明原作者 (`vtlinneverdie-max`) 與本專案出處**
+* ❌ **禁止任何商業用途**
