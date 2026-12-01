@@ -15,6 +15,7 @@ public final class AttachmentHelper {
             new ResourceLocation(TaczNightOps.MOD_ID, "ammo_mod_glow_tracer");
 
     public static final String NBT_STEADY_LIGHT_ON = "tacz_nightops_light_on";
+    public static final String NBT_STROBE_ACTIVE = "tacz_nightops_strobing";
     public static final String BULLET_TAG_GLOW_TRACER = "tacz_nightops:glow_tracer";
 
     private AttachmentHelper() {
@@ -79,5 +80,24 @@ public final class AttachmentHelper {
             return;
         }
         gunStack.getOrCreateTag().putBoolean(NBT_STEADY_LIGHT_ON, on);
+    }
+
+    public static boolean isGunStrobing(ItemStack gunStack) {
+        if (!hasStrobeFlashlight(gunStack)) {
+            return false;
+        }
+        CompoundTag tag = gunStack.getTag();
+        return tag != null && tag.getBoolean(NBT_STROBE_ACTIVE);
+    }
+
+    public static void setGunStrobing(ItemStack gunStack, boolean strobing) {
+        if (gunStack == null || gunStack.isEmpty()) {
+            return;
+        }
+        if (strobing) {
+            gunStack.getOrCreateTag().putBoolean(NBT_STROBE_ACTIVE, true);
+        } else if (gunStack.hasTag()) {
+            gunStack.getTag().remove(NBT_STROBE_ACTIVE);
+        }
     }
 }

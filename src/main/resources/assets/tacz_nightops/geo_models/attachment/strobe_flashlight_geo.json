@@ -107,8 +107,9 @@
           ]
         },
         {
-          "name": "laser_beam",
-          "pivot": [0, 1.08, -1.95]
+          "name": "flashlight_emitter",
+          "parent": "root",
+          "pivot": [0, 1.08, -1.96]
         }
       ]
     }

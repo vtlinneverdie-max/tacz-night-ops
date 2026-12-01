@@ -20,7 +20,6 @@ public final class NightOpsConfig {
     }
 
     public static final class Common {
-        public final ForgeConfigSpec.IntValue flashlightRange;
         public final ForgeConfigSpec.DoubleValue strobeRange;
         public final ForgeConfigSpec.DoubleValue strobeConeDegrees;
         public final ForgeConfigSpec.IntValue strobeDurationTicks;
@@ -31,9 +30,6 @@ public final class NightOpsConfig {
 
         private Common(ForgeConfigSpec.Builder builder) {
             builder.push("strobe_flashlight");
-            flashlightRange = builder
-                    .comment("Maximum block illumination distance for the steady tactical flashlight.")
-                    .defineInRange("flashlightRange", 18, 6, 36);
             strobeRange = builder
                     .comment("Maximum effective blinding range (in blocks) of the high-frequency strobe burst.")
                     .defineInRange("strobeRange", 14.0, 4.0, 32.0);
@@ -41,14 +37,14 @@ public final class NightOpsConfig {
                     .comment("Half-angle (in degrees) of the forward strobe blinding cone.")
                     .defineInRange("strobeConeDegrees", 38.0, 10.0, 80.0);
             strobeDurationTicks = builder
-                    .comment("Duration of an active strobe burst in ticks (20 ticks = 1 second).")
-                    .defineInRange("strobeDurationTicks", 60, 20, 200);
+                    .comment("Duration of an active strobe burst in ticks (20 ticks = 1 second). Default 30 = 1.5s.")
+                    .defineInRange("strobeDurationTicks", 30, 10, 200);
             strobeCooldownTicks = builder
                     .comment("Cooldown after triggering a strobe burst in ticks (20 ticks = 1 second).")
                     .defineInRange("strobeCooldownTicks", 160, 20, 1200);
             strobeBlindTicks = builder
-                    .comment("Duration of blindness/stun applied to targets facing the strobe (in ticks).")
-                    .defineInRange("strobeBlindTicks", 70, 20, 300);
+                    .comment("Duration of blindness/stun applied to targets facing the strobe (in ticks). Default 35 = 1.75s.")
+                    .defineInRange("strobeBlindTicks", 35, 10, 300);
             builder.pop();
 
             builder.push("glow_tracer");
@@ -72,7 +68,7 @@ public final class NightOpsConfig {
                     .comment("Show tactical light / strobe status HUD indicator when holding an equipped weapon.")
                     .define("showHudIndicator", true);
             renderVolumetricBeam = builder
-                    .comment("Render translucent volumetric flashlight and strobe cone beam.")
+                    .comment("Render gun-mounted flashlight glare spot and strobe cone beam.")
                     .define("renderVolumetricBeam", true);
             builder.pop();
         }

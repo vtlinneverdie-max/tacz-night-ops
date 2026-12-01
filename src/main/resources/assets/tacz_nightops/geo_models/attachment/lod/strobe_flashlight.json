@@ -13,6 +13,7 @@
       "bones": [
         {
           "name": "lod",
+          "parent": "root",
           "pivot": [0, 1.0, 0],
           "cubes": [
             {
@@ -40,6 +41,16 @@
               }
             }
           ]
+        },
+        {
+          "name": "root",
+          "pivot": [0, 0, 0],
+          "rotation": [0, 0, -180]
+        },
+        {
+          "name": "flashlight_emitter",
+          "parent": "root",
+          "pivot": [0, 1.08, -1.96]
         }
       ]
     }

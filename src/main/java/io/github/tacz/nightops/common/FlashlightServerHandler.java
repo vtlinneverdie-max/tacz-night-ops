@@ -66,12 +66,23 @@ public final class FlashlightServerHandler {
         int duration = NightOpsConfig.COMMON.strobeDurationTicks.get();
         int cooldown = NightOpsConfig.COMMON.strobeCooldownTicks.get();
         ACTIVE_STROBE_TICKS.put(uuid, duration);
+        AttachmentHelper.setGunStrobing(gunStack, true);
 
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.45f, 2.0f);
 
         NightOpsNetwork.sendToTrackingAndSelf(player,
                 new S2CStrobeStatePacket(player.getId(), duration, cooldown));
+    }
+
+    private static void clearPlayerInventoryStrobeTag(ServerPlayer player) {
+        AttachmentHelper.setGunStrobing(player.getMainHandItem(), false);
+        AttachmentHelper.setGunStrobing(player.getOffhandItem(), false);
+        for (ItemStack invStack : player.getInventory().items) {
+            if (AttachmentHelper.isGunStrobing(invStack)) {
+                AttachmentHelper.setGunStrobing(invStack, false);
+            }
+        }
     }
 
     @SubscribeEvent
@@ -109,8 +120,8 @@ public final class FlashlightServerHandler {
         int strobeRemaining = ACTIVE_STROBE_TICKS.getOrDefault(uuid, 0);
         if (strobeRemaining > 0) {
             if (!holdingFlashlightGun || player.isSpectator()) {
-                // Weapon swapped away: end strobe burst and start cooldown
                 ACTIVE_STROBE_TICKS.remove(uuid);
+                clearPlayerInventoryStrobeTag(player);
                 int fullCd = NightOpsConfig.COMMON.strobeCooldownTicks.get();
                 STROBE_COOLDOWN_TICKS.put(uuid, fullCd);
                 NightOpsNetwork.sendToTrackingAndSelf(player,
@@ -121,51 +132,25 @@ public final class FlashlightServerHandler {
             strobeRemaining--;
             if (strobeRemaining <= 0) {
                 ACTIVE_STROBE_TICKS.remove(uuid);
+                clearPlayerInventoryStrobeTag(player);
                 int fullCd = NightOpsConfig.COMMON.strobeCooldownTicks.get();
                 STROBE_COOLDOWN_TICKS.put(uuid, fullCd);
                 NightOpsNetwork.sendToTrackingAndSelf(player,
                         new S2CStrobeStatePacket(player.getId(), 0, fullCd));
             } else {
                 ACTIVE_STROBE_TICKS.put(uuid, strobeRemaining);
+                AttachmentHelper.setGunStrobing(player.getMainHandItem(), true);
             }
 
-            Vec3 eyePos = player.getEyePosition();
-            Vec3 lookVec = player.getLookAngle();
-
-            // 10 Hz rapid strobe world lighting (on 2 ticks, off 2 ticks)
-            if ((strobeRemaining % 3) != 0) {
-                DynamicLightManager.illuminateBeam(
-                        serverLevel, eyePos, lookVec,
-                        NightOpsConfig.COMMON.flashlightRange.get() + 2, 15, 2);
-            }
-
-            // Pulse sound + muzzle flash spark & blinding check every 4 ticks
-            if (strobeRemaining % 4 == 0) {
+            // Pulse sound & directional blinding check every 3 ticks during the 1.5s burst
+            if (strobeRemaining % 3 == 0) {
                 serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                         SoundEvents.COMPARATOR_CLICK, SoundSource.PLAYERS, 0.35f, 2.0f);
 
-                Vec3 muzzlePos = eyePos.add(lookVec.scale(0.85)).subtract(0, 0.12, 0);
-                serverLevel.sendParticles(ParticleTypes.END_ROD,
-                        muzzlePos.x, muzzlePos.y, muzzlePos.z, 2, 0.04, 0.04, 0.04, 0.02);
-
-                applyStrobeConeBlinding(serverLevel, player, eyePos, lookVec);
+                applyStrobeConeBlinding(serverLevel, player, player.getEyePosition(), player.getLookAngle());
             }
-            return;
-        }
-
-        // Steady tactical flashlight illumination
-        if (holdingFlashlightGun && !player.isSpectator()
-                && AttachmentHelper.isSteadyLightOn(player.getMainHandItem())) {
-            if (player.tickCount % 2 == 0) {
-                DynamicLightManager.illuminateBeam(
-                        serverLevel,
-                        player.getEyePosition(),
-                        player.getLookAngle(),
-                        NightOpsConfig.COMMON.flashlightRange.get(),
-                        14,
-                        4
-                );
-            }
+        } else if (holdingFlashlightGun && AttachmentHelper.isGunStrobing(player.getMainHandItem())) {
+            AttachmentHelper.setGunStrobing(player.getMainHandItem(), false);
         }
     }
 
@@ -210,13 +195,12 @@ public final class FlashlightServerHandler {
                 continue;
             }
 
-            // Distance & angle falloff for glare intensity
-            float distFactor = (float) Math.max(0.35, 1.0 - (dist / (maxRange + 2.0)));
+            // Distance & angle falloff (halved duration: 15..35 ticks = 0.75s..1.75s)
+            float distFactor = (float) Math.max(0.42, 1.0 - (dist / (maxRange + 2.0)));
             float angleFactor = (float) Math.min(1.0, (facingDot - 0.2) / 0.6);
-            int effectiveBlindTicks = Math.max(30, Math.round(blindTicks * distFactor));
+            int effectiveBlindTicks = Math.max(15, Math.round(blindTicks * distFactor));
 
             if (target instanceof Mob mob) {
-                // Stun & interrupt mob aggro
                 mob.setTarget(null);
                 mob.setLastHurtByMob(null);
                 mob.getNavigation().stop();
@@ -230,7 +214,7 @@ public final class FlashlightServerHandler {
 
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK,
                         targetEye.x, targetEye.y + 0.15, targetEye.z,
-                        6, 0.2, 0.15, 0.2, 0.03);
+                        5, 0.2, 0.15, 0.2, 0.03);
             } else if (target instanceof ServerPlayer targetPlayer) {
                 targetPlayer.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, effectiveBlindTicks, 0, false, false, true));
                 float glareIntensity = Math.min(1.0f, 0.55f + 0.45f * distFactor * angleFactor);
@@ -244,6 +228,9 @@ public final class FlashlightServerHandler {
 
     @SubscribeEvent
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp) {
+            clearPlayerInventoryStrobeTag(sp);
+        }
         UUID uuid = event.getEntity().getUUID();
         ACTIVE_STROBE_TICKS.remove(uuid);
         STROBE_COOLDOWN_TICKS.remove(uuid);
