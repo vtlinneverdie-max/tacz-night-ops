@@ -1,0 +1,21 @@
+{
+  "pack.tacz_nightops.name": "TaCZ：夜戰戰術擴充",
+  "pack.tacz_nightops.desc": "新增高頻爆閃戰術手電與螢光夜光曳光彈配件",
+
+  "tacz_nightops.attachment.strobe_flashlight.name": "§bSF-X9 爆閃戰術手電",
+  "tacz_nightops.attachment.strobe_flashlight.desc": "安裝於雷射導軌槽的高流明戰術槍燈\n§7• 按常亮鍵切換前方戰術照明\n§b• 按爆閃鍵釋放高頻強光，使前方直視的敵人短暫失明與暈眩",
+
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§a螢光夜光曳光彈",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "塗覆高亮度冷光磷粉的特種彈頭\n§a• 每發子彈皆帶有高飽和螢光拖尾與落點微光\n§e• 命中目標時附著螢光標記，使其輪廓在黑暗中持續發光",
+
+  "key.categories.tacz_nightops": "TaCZ：夜戰戰術擴充",
+  "key.tacz_nightops.toggle_light": "戰術手電：常亮開關",
+  "key.tacz_nightops.trigger_strobe": "戰術手電：觸發爆閃壓制",
+
+  "hud.tacz_nightops.light_on": "● 戰術燈：常亮 [%s]",
+  "hud.tacz_nightops.light_off": "○ 戰術燈：關閉 [%s]",
+  "hud.tacz_nightops.strobe_ready": "⚡ 爆閃壓制：就緒 [%s]",
+  "hud.tacz_nightops.strobe_active": "⚡ 爆閃壓制中！(%s)",
+  "hud.tacz_nightops.strobe_cooldown": "⏳ 爆閃電容充能 (%s)",
+  "hud.tacz_nightops.glow_tracer_equipped": "✦ 螢光曳光彈已裝填"
+}

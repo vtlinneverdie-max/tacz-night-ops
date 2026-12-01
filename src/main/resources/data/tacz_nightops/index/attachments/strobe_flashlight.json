@@ -1,0 +1,8 @@
+{
+  "name": "tacz_nightops.attachment.strobe_flashlight.name",
+  "tooltip": "tacz_nightops.attachment.strobe_flashlight.desc",
+  "display": "tacz_nightops:strobe_flashlight_display",
+  "data": "tacz_nightops:strobe_flashlight_data",
+  "type": "laser",
+  "sort": 12
+}

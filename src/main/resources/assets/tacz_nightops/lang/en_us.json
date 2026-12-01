@@ -1,0 +1,21 @@
+{
+  "pack.tacz_nightops.name": "TaCZ: Night Ops",
+  "pack.tacz_nightops.desc": "Adds the SF-X9 Strobe Tactical Flashlight and Fluorescent Glow Tracer ammo mod.",
+
+  "tacz_nightops.attachment.strobe_flashlight.name": "§bSF-X9 Strobe Tactical Light",
+  "tacz_nightops.attachment.strobe_flashlight.desc": "High-candela weapon light mounted on the laser rail.\n§7• Press Toggle Key for steady illumination\n§b• Press Strobe Key for a high-frequency burst that blinds enemies facing you",
+
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§aFluorescent Glow Tracer",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "Phosphor-coated rounds for night operations.\n§a• Every shot leaves a vivid neon trail and brief impact glow\n§e• Marks hit targets with a luminescent outline in the dark",
+
+  "key.categories.tacz_nightops": "TaCZ: Night Ops",
+  "key.tacz_nightops.toggle_light": "Tactical Light: Toggle Steady Beam",
+  "key.tacz_nightops.trigger_strobe": "Tactical Light: Trigger Strobe Burst",
+
+  "hud.tacz_nightops.light_on": "● Light: ON [%s]",
+  "hud.tacz_nightops.light_off": "○ Light: OFF [%s]",
+  "hud.tacz_nightops.strobe_ready": "⚡ Strobe: READY [%s]",
+  "hud.tacz_nightops.strobe_active": "⚡ STROBING! (%s)",
+  "hud.tacz_nightops.strobe_cooldown": "⏳ Strobe Recharge (%s)",
+  "hud.tacz_nightops.glow_tracer_equipped": "✦ Glow Tracer Loaded"
+}

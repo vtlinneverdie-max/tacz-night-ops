@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# Forge run directory & local gunpacks
+run/
+logs/
+crash-reports/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# OS files
+.DS_Store
+Thumbs.db

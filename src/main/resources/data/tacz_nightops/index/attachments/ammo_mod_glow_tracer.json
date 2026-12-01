@@ -1,0 +1,8 @@
+{
+  "name": "tacz_nightops.attachment.ammo_mod_glow_tracer.name",
+  "tooltip": "tacz_nightops.attachment.ammo_mod_glow_tracer.desc",
+  "display": "tacz_nightops:ammo_mod_glow_tracer_display",
+  "data": "tacz_nightops:ammo_mod_glow_tracer_data",
+  "type": "extended_mag",
+  "sort": 1005
+}

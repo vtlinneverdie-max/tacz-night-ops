@@ -1,0 +1,13 @@
+{
+  "slot": "tacz_nightops:attachment/slot/strobe_flashlight_slot",
+  "model": "tacz_nightops:attachment/strobe_flashlight_geo",
+  "texture": "tacz_nightops:attachment/uv/strobe_flashlight",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_b",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  },
+  "lod": {
+    "model": "tacz_nightops:attachment/lod/strobe_flashlight",
+    "texture": "tacz_nightops:attachment/uv/strobe_flashlight"
+  }
+}
