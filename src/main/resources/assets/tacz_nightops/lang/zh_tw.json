@@ -6,7 +6,7 @@
   "tacz_nightops.attachment.strobe_flashlight.desc": "安裝於雷射導軌槽的高流明戰術槍燈（無雷射紅點）\n§7• 按常亮鍵開啟戰術槍燈，直視者可見強光亮點\n§b• 按爆閃鍵釋放 1.5 秒高頻強光，使前方直視的敵人短暫失明",
 
   "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§a螢光夜光曳光彈",
-  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "塗覆高亮度冷光磷粉的特種彈頭\n§a• 每發子彈皆帶有高飽和螢光拖尾與落點微光\n§e• 命中目標時附著螢光標記，使其輪廓在黑暗中持續發光",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "塗覆高亮度冷光磷粉的特種彈頭\n§a• 每發子彈皆帶有高顯眼度螢光彈道與遠距尾跡\n§b• 擊中牆面或地板時留下持續發光的螢光色彈孔",
 
   "key.categories.tacz_nightops": "TaCZ：夜戰戰術擴充",
   "key.tacz_nightops.toggle_light": "戰術手電：常亮開關",

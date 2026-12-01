@@ -112,16 +112,16 @@ public final class FlashlightModelRenderer extends RenderStateShard {
 
         // 1. Render volumetric cone locked to the gun's flashlight emitter bone (-Z is forward)
         if (strobing) {
-            float coneLen = isFirstPerson ? 8.5f : 6.0f;
-            float farRadius = isFirstPerson ? 1.45f : 1.15f;
-            drawVolumetricCone(vc, boneMatrix, 0.042f, farRadius, coneLen, 200, 248, 255, 110);
-            drawVolumetricCone(vc, boneMatrix, 0.024f, farRadius * 0.45f, coneLen * 0.75f, 255, 255, 255, 95);
+            float coneLen = isFirstPerson ? 8.0f : 5.5f;
+            float farRadius = isFirstPerson ? 1.35f : 0.95f;
+            drawVolumetricCone(vc, boneMatrix, 0.048f, farRadius, coneLen, 195, 245, 255, 72);
+            drawVolumetricCone(vc, boneMatrix, 0.028f, farRadius * 0.42f, coneLen * 0.72f, 255, 255, 255, 58);
         } else if (isFirstPerson) {
             // Subtle gun-locked beam in first person so inspecting/moving the gun shows the beam following the barrel
-            drawVolumetricCone(vc, boneMatrix, 0.038f, 0.62f, 4.2f, 255, 248, 225, 34);
+            drawVolumetricCone(vc, boneMatrix, 0.045f, 0.56f, 3.8f, 255, 248, 225, 28);
         } else {
-            // Subtle atmospheric cone in third person
-            drawVolumetricCone(vc, boneMatrix, 0.038f, 0.52f, 3.2f, 255, 248, 225, 28);
+            // Gentle atmospheric cone in third person
+            drawVolumetricCone(vc, boneMatrix, 0.045f, 0.44f, 2.6f, 255, 248, 225, 16);
         }
 
         // 2. Render camera-facing flashlight glare spot (bright dazzle when pointed toward viewer!)
@@ -205,19 +205,19 @@ public final class FlashlightModelRenderer extends RenderStateShard {
             return;
         }
 
-        // Third-person observer (or inspecting gun turned toward self): prominent tactical flashlight glare spot!
-        float baseScale = strobing ? 1.35f : 1.0f;
-        float coreRadius = (0.065f + 0.16f * dazzleCurve) * baseScale;
-        float midRadius = (0.15f + 0.42f * dazzleCurve) * baseScale;
-        float outerRadius = (0.28f + 0.78f * dazzleCurve) * baseScale;
+        // Third-person observer (or inspecting gun turned toward self): balanced tactical flashlight glare spot
+        float baseScale = strobing ? 1.25f : 0.88f;
+        float coreRadius = (0.052f + 0.11f * dazzleCurve) * baseScale;
+        float midRadius = (0.11f + 0.28f * dazzleCurve) * baseScale;
+        float outerRadius = (0.20f + 0.48f * dazzleCurve) * baseScale;
 
         int outerR = strobing ? 150 : 255;
         int outerG = strobing ? 240 : 242;
         int outerB = strobing ? 255 : 205;
 
-        int coreAlpha = Math.min(255, Math.round((155 + 100 * dazzle) * (strobing ? 1.15f : 1.0f)));
-        int midAlpha = Math.min(235, Math.round((85 + 125 * dazzleCurve) * (strobing ? 1.2f : 1.0f)));
-        int outerAlpha = Math.min(185, Math.round((35 + 110 * dazzleCurve) * (strobing ? 1.2f : 1.0f)));
+        int coreAlpha = Math.min(205, Math.round((95 + 68 * dazzle) * (strobing ? 1.15f : 1.0f)));
+        int midAlpha = Math.min(155, Math.round((42 + 68 * dazzleCurve) * (strobing ? 1.18f : 1.0f)));
+        int outerAlpha = Math.min(105, Math.round((18 + 48 * dazzleCurve) * (strobing ? 1.18f : 1.0f)));
 
         // Soft outer atmospheric glare corona
         drawEyeBillboardDisc(vc, invSysModelView, cx, cy, cz, outerRadius, outerR, outerG, outerB, outerAlpha, 20);
@@ -226,14 +226,14 @@ public final class FlashlightModelRenderer extends RenderStateShard {
         // White-hot LED emitter core
         drawEyeBillboardDisc(vc, invSysModelView, cx, cy, cz, coreRadius, 255, 255, 255, coreAlpha, 12);
 
-        // Tactical anamorphic cross-flare streaks when shining toward the observer
-        if (dazzle > 0.25f) {
-            float flareFactor = (dazzle - 0.25f) / 0.75f;
-            float streakHalfLen = (0.35f + 0.85f * flareFactor) * baseScale;
-            float streakHalfThick = 0.028f * baseScale;
-            int streakAlpha = Math.min(210, Math.round(165 * flareFactor));
+        // Subtle tactical cross-flare streaks when shining toward the observer
+        if (dazzle > 0.30f) {
+            float flareFactor = (dazzle - 0.30f) / 0.70f;
+            float streakHalfLen = (0.22f + 0.48f * flareFactor) * baseScale;
+            float streakHalfThick = 0.022f * baseScale;
+            int streakAlpha = Math.min(120, Math.round(78 * flareFactor));
             drawEyeBillboardStreak(vc, invSysModelView, cx, cy, cz, streakHalfLen, streakHalfThick, true, outerR, 250, 255, streakAlpha);
-            drawEyeBillboardStreak(vc, invSysModelView, cx, cy, cz, streakHalfLen * 0.65f, streakHalfThick * 0.85f, false, outerR, 250, 255, (int) (streakAlpha * 0.8f));
+            drawEyeBillboardStreak(vc, invSysModelView, cx, cy, cz, streakHalfLen * 0.62f, streakHalfThick * 0.85f, false, outerR, 250, 255, (int) (streakAlpha * 0.75f));
         }
     }
 

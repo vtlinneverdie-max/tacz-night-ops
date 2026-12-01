@@ -1,35 +1,29 @@
 package io.github.tacz.nightops.common;
 
 import com.tacz.guns.api.event.common.EntityHurtByGunEvent;
+import com.tacz.guns.api.event.server.AmmoHitBlockEvent;
 import com.tacz.guns.entity.EntityKineticBullet;
 import io.github.tacz.nightops.TaczNightOps;
 import io.github.tacz.nightops.config.NightOpsConfig;
+import io.github.tacz.nightops.network.NightOpsNetwork;
+import io.github.tacz.nightops.network.S2CGlowBulletHolePacket;
 import io.github.tacz.nightops.util.AttachmentHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
 public final class GlowTracerHandler {
     private static Field isTracerAmmoField;
     private static boolean fieldResolved = false;
-
-    private static final List<TrackedGlowBullet> TRACKED_BULLETS = new ArrayList<>();
-
-    private record TrackedGlowBullet(EntityKineticBullet bullet, Vec3[] lastPosHolder) {
-    }
 
     private GlowTracerHandler() {
     }
@@ -65,44 +59,43 @@ public final class GlowTracerHandler {
 
         var pd = bullet.getPersistentData();
         pd.putBoolean(AttachmentHelper.BULLET_TAG_GLOW_TRACER, true);
-        pd.putIntArray(EntityKineticBullet.TRACER_COLOR_OVERRIDER_KEY, new int[]{35, 255, 190, 255});
-        pd.putFloat(EntityKineticBullet.TRACER_SIZE_OVERRIDER_KEY, 2.4f);
+        pd.putIntArray(EntityKineticBullet.TRACER_COLOR_OVERRIDER_KEY, new int[]{55, 255, 195, 255});
+        pd.putFloat(EntityKineticBullet.TRACER_SIZE_OVERRIDER_KEY, 3.1f);
 
         if (!event.getLevel().isClientSide()) {
-            // Ensure every single round renders as a tracer in TaCZ's native bullet renderer
             forceBulletTracerFlag(bullet);
-            TRACKED_BULLETS.add(new TrackedGlowBullet(bullet, new Vec3[]{bullet.position()}));
         }
     }
 
     @SubscribeEvent
-    public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || TRACKED_BULLETS.isEmpty()) {
+    public static void onAmmoHitBlock(AmmoHitBlockEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel serverLevel)) {
             return;
         }
+        EntityKineticBullet bullet = event.getAmmo();
+        if (bullet == null) {
+            return;
+        }
+        boolean isGlow = bullet.getPersistentData().getBoolean(AttachmentHelper.BULLET_TAG_GLOW_TRACER)
+                || (bullet.getOwner() instanceof LivingEntity shooter && AttachmentHelper.hasGlowTracer(shooter));
+        if (!isGlow) {
+            return;
+        }
+
+        BlockHitResult hit = event.getHitResult();
+        Vec3 hitLoc = hit.getLocation();
+        Direction face = hit.getDirection();
+        BlockPos hitBlockPos = hit.getBlockPos();
+
+        // Broadcast glowing fluorescent bullet hole decal to nearby players
+        NightOpsNetwork.sendNear(serverLevel, hitLoc.x, hitLoc.y, hitLoc.z, 96.0,
+                new S2CGlowBulletHolePacket(hitLoc, face, hitBlockPos));
+
+        // Optional dim temporary light right outside the impacted face
         int impactLightTicks = NightOpsConfig.COMMON.glowTracerImpactLightTicks.get();
-        Iterator<TrackedGlowBullet> it = TRACKED_BULLETS.iterator();
-        while (it.hasNext()) {
-            TrackedGlowBullet tracked = it.next();
-            EntityKineticBullet bullet = tracked.bullet();
-            if (bullet.isAlive() && !bullet.isRemoved()) {
-                // Step slightly back from current velocity so block hit light sits right outside solid faces
-                Vec3 safeAirPos = bullet.position().subtract(bullet.getDeltaMovement().normalize().scale(0.35));
-                tracked.lastPosHolder()[0] = safeAirPos;
-            } else {
-                if (bullet.level() instanceof ServerLevel serverLevel) {
-                    Vec3 impactPos = tracked.lastPosHolder()[0];
-                    serverLevel.sendParticles(ParticleTypes.GLOW_SQUID_INK,
-                            impactPos.x, impactPos.y, impactPos.z, 5, 0.08, 0.08, 0.08, 0.02);
-                    serverLevel.sendParticles(ParticleTypes.GLOW,
-                            impactPos.x, impactPos.y, impactPos.z, 6, 0.12, 0.12, 0.12, 0.01);
-                    if (impactLightTicks > 0) {
-                        DynamicLightManager.placeTemporaryLight(
-                                serverLevel, BlockPos.containing(impactPos), 9, impactLightTicks);
-                    }
-                }
-                it.remove();
-            }
+        if (impactLightTicks > 0) {
+            BlockPos airAdjacent = hitBlockPos.relative(face);
+            DynamicLightManager.placeTemporaryLight(serverLevel, airAdjacent, 8, impactLightTicks);
         }
     }
 
@@ -127,17 +120,14 @@ public final class GlowTracerHandler {
             return;
         }
 
-        int markTicks = NightOpsConfig.COMMON.glowTracerMarkTicks.get();
-        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, markTicks, 0, false, true, true));
-
+        // Subtle impact spark feedback only (no wallhack Glowing outline effect for PvP/PvE balance)
         if (target.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.GLOW_SQUID_INK,
+            serverLevel.sendParticles(ParticleTypes.GLOW,
                     target.getX(), target.getY(0.6), target.getZ(),
-                    10, 0.25, 0.35, 0.25, 0.03);
+                    5, 0.18, 0.25, 0.18, 0.02);
         }
     }
 
     public static void clearAll() {
-        TRACKED_BULLETS.clear();
     }
 }

@@ -6,7 +6,7 @@
   "tacz_nightops.attachment.strobe_flashlight.desc": "安装于激光导轨槽的高流明战术枪灯（无激光红点）\n§7• 按常亮键开启战术枪灯，直视者可见强光亮点\n§b• 按爆闪键释放 1.5 秒高频强光，使前方直视的敌人短暂失明",
 
   "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§a荧光夜光曳光弹",
-  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "涂覆高亮度冷光磷粉的特种弹头\n§a• 每发子弹皆带有高饱和荧光拖尾与落点微光\n§e• 命中目标时附着荧光标记，使其轮廓在黑暗中持续发光",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "涂覆高亮度冷光磷粉的特种弹头\n§a• 每发子弹皆带有高显眼度荧光弹道与远距尾迹\n§b• 击中墙面或地板时留下持续发光的荧光色弹孔",
 
   "key.categories.tacz_nightops": "TaCZ：夜战战术扩展",
   "key.tacz_nightops.toggle_light": "战术手电：常亮开关",

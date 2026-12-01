@@ -6,7 +6,7 @@
   "tacz_nightops.attachment.strobe_flashlight.desc": "High-candela weapon light mounted on the laser rail.\n§7• Press Toggle Key for steady illumination\n§b• Press Strobe Key for a high-frequency burst that blinds enemies facing you",
 
   "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§aFluorescent Glow Tracer",
-  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "Phosphor-coated rounds for night operations.\n§a• Every shot leaves a vivid neon trail and brief impact glow\n§e• Marks hit targets with a luminescent outline in the dark",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "Phosphor-coated rounds for night operations.\n§a• Every shot fires a high-visibility neon tracer without obstructing your sight\n§b• Leaves glowing fluorescent bullet holes on walls and floors",
 
   "key.categories.tacz_nightops": "TaCZ: Night Ops",
   "key.tacz_nightops.toggle_light": "Tactical Light: Toggle Steady Beam",

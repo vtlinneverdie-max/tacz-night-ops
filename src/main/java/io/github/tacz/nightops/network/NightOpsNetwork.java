@@ -41,6 +41,14 @@ public final class NightOpsNetwork {
         CHANNEL.registerMessage(packetId++, S2CStrobeGlarePacket.class,
                 S2CStrobeGlarePacket::encode, S2CStrobeGlarePacket::decode, S2CStrobeGlarePacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+
+        CHANNEL.registerMessage(packetId++, S2CGlowBulletHolePacket.class,
+                S2CGlowBulletHolePacket::encode, S2CGlowBulletHolePacket::decode, S2CGlowBulletHolePacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    public static void sendNear(net.minecraft.server.level.ServerLevel level, double x, double y, double z, double radius, Object packet) {
+        CHANNEL.send(PacketDistributor.NEAR.with(() -> new PacketDistributor.TargetPoint(x, y, z, radius, level.dimension())), packet);
     }
 
     public static void sendToPlayer(ServerPlayer player, Object packet) {
