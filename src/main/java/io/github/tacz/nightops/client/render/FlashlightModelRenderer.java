@@ -80,15 +80,17 @@ public final class FlashlightModelRenderer extends RenderStateShard {
             return;
         }
         ResourceLocation attachmentId = iAttachment.getAttachmentId(attachmentItem);
-        if (!AttachmentHelper.STROBE_FLASHLIGHT_ID.equals(attachmentId)) {
+        boolean isStrobeModel = AttachmentHelper.STROBE_FLASHLIGHT_ID.equals(attachmentId);
+        boolean isStandardModel = AttachmentHelper.TACTICAL_FLASHLIGHT_ID.equals(attachmentId);
+        if (!isStrobeModel && !isStandardModel) {
             return;
         }
 
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer localPlayer = mc.player;
 
-        boolean strobing = AttachmentHelper.isGunStrobing(currentGunItem)
-                || (isFirstPerson && localPlayer != null && NightOpsClientState.isEntityStrobing(localPlayer.getId()));
+        boolean strobing = isStrobeModel && (AttachmentHelper.isGunStrobing(currentGunItem)
+                || (isFirstPerson && localPlayer != null && NightOpsClientState.isEntityStrobing(localPlayer.getId())));
         boolean steadyOn = AttachmentHelper.isSteadyLightOn(currentGunItem);
 
         if (!strobing && !steadyOn) {

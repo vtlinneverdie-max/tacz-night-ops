@@ -39,7 +39,7 @@ public final class FlashlightServerHandler {
 
     public static void toggleSteadyLight(ServerPlayer player) {
         ItemStack gunStack = player.getMainHandItem();
-        if (!AttachmentHelper.hasStrobeFlashlight(gunStack)) {
+        if (!AttachmentHelper.hasAnyFlashlight(gunStack)) {
             return;
         }
         boolean nextState = !AttachmentHelper.isSteadyLightOn(gunStack);

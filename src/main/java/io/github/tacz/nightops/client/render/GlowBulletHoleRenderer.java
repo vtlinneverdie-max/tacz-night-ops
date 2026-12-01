@@ -102,15 +102,24 @@ public final class GlowBulletHoleRenderer {
                 int midAlpha = Math.round(215 * fade);
                 int coreAlpha = Math.round(245 * fade);
 
+                io.github.tacz.nightops.util.AttachmentHelper.TracerVariant variant =
+                        io.github.tacz.nightops.util.AttachmentHelper.TracerVariant.byId(hole.variantId);
+                if (variant == io.github.tacz.nightops.util.AttachmentHelper.TracerVariant.NONE) {
+                    variant = io.github.tacz.nightops.util.AttachmentHelper.TracerVariant.CYAN;
+                }
+                int[] oRgb = variant.holeOuterRgb;
+                int[] mRgb = variant.holeMidRgb;
+                int[] cRgb = variant.holeCoreRgb;
+
                 // Outer fluorescent phosphor splash halo
                 emitSurfaceDisc(buffer, mat, cx, cy, cz, ux, uy, uz, vx, vy, vz,
-                        0.095f, 30, 255, 180, outerAlpha, 12);
-                // Mid neon cyan-green ring
+                        0.095f, oRgb[0], oRgb[1], oRgb[2], outerAlpha, 12);
+                // Mid neon ring
                 emitSurfaceDisc(buffer, mat, cx, cy, cz, ux, uy, uz, vx, vy, vz,
-                        0.052f, 85, 255, 210, midAlpha, 10);
+                        0.052f, mRgb[0], mRgb[1], mRgb[2], midAlpha, 10);
                 // Inner molten glowing bullet hole core
                 emitSurfaceDisc(buffer, mat, cx, cy, cz, ux, uy, uz, vx, vy, vz,
-                        0.025f, 225, 255, 245, coreAlpha, 8);
+                        0.025f, cRgb[0], cRgb[1], cRgb[2], coreAlpha, 8);
 
                 drewAny = true;
             }

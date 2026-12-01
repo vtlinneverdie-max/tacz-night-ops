@@ -1,0 +1,8 @@
+{
+  "name": "tacz_nightops.attachment.tactical_flashlight.name",
+  "tooltip": "tacz_nightops.attachment.tactical_flashlight.desc",
+  "display": "tacz_nightops:tactical_flashlight_display",
+  "data": "tacz_nightops:tactical_flashlight_data",
+  "type": "laser",
+  "sort": 11
+}

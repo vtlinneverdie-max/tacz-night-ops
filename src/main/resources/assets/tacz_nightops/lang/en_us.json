@@ -1,21 +1,32 @@
 {
   "pack.tacz_nightops.name": "TaCZ: Night Ops",
-  "pack.tacz_nightops.desc": "Adds the SF-X9 Strobe Tactical Flashlight and Fluorescent Glow Tracer ammo mod.",
+  "pack.tacz_nightops.desc": "Adds standard & strobe tactical flashlights and 3 fluorescent glow tracer variants.",
+
+  "tacz_nightops.attachment.tactical_flashlight.name": "§aM600 Tactical Flashlight",
+  "tacz_nightops.attachment.tactical_flashlight.desc": "Standard cylindrical weapon light mounted on the laser rail.\n§7• Press Toggle Key to switch steady tactical light ON/OFF\n§8• Standard model (no strobe capability)",
 
   "tacz_nightops.attachment.strobe_flashlight.name": "§bSF-X9 Strobe Tactical Light",
-  "tacz_nightops.attachment.strobe_flashlight.desc": "High-candela weapon light mounted on the laser rail.\n§7• Press Toggle Key for steady illumination\n§b• Press Strobe Key for a high-frequency burst that blinds enemies facing you",
+  "tacz_nightops.attachment.strobe_flashlight.desc": "High-candela strobe weapon light mounted on the laser rail.\n§7• Press Toggle Key for steady tactical light\n§b• Press Strobe Key for a 1.5s burst that blinds enemies facing you",
 
-  "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§aFluorescent Glow Tracer",
-  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "Phosphor-coated rounds for night operations.\n§a• Every shot fires a high-visibility neon tracer without obstructing your sight\n§b• Leaves glowing fluorescent bullet holes on walls and floors",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§aFluorescent Cyan Glow Tracer",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "Cyan phosphor-coated rounds for night operations.\n§a• Fires a high-visibility cyan tracer without obstructing sight\n§b• Leaves glowing cyan fluorescent bullet holes on surfaces",
+
+  "tacz_nightops.attachment.ammo_mod_glow_tracer_yellow.name": "§eFluorescent Yellow Glow Tracer",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer_yellow.desc": "Yellow phosphor-coated rounds for night operations.\n§e• Fires a high-visibility yellow tracer without obstructing sight\n§6• Leaves glowing yellow fluorescent bullet holes on surfaces",
+
+  "tacz_nightops.attachment.ammo_mod_glow_tracer_red.name": "§cFluorescent Red Glow Tracer",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer_red.desc": "Bright red phosphor-coated rounds for night operations.\n§c• Fires a high-visibility crimson tracer without obstructing sight\n§4• Leaves glowing red fluorescent bullet holes on surfaces",
 
   "key.categories.tacz_nightops": "TaCZ: Night Ops",
   "key.tacz_nightops.toggle_light": "Tactical Light: Toggle Steady Beam",
-  "key.tacz_nightops.trigger_strobe": "Tactical Light: Trigger Strobe Burst",
+  "key.tacz_nightops.trigger_strobe": "Strobe Light: Trigger Strobe Burst",
 
   "hud.tacz_nightops.light_on": "● Light: ON [%s]",
   "hud.tacz_nightops.light_off": "○ Light: OFF [%s]",
   "hud.tacz_nightops.strobe_ready": "⚡ Strobe: READY [%s]",
   "hud.tacz_nightops.strobe_active": "⚡ STROBING! (%s)",
   "hud.tacz_nightops.strobe_cooldown": "⏳ Strobe Recharge (%s)",
-  "hud.tacz_nightops.glow_tracer_equipped": "✦ Glow Tracer Loaded"
+  "hud.tacz_nightops.glow_tracer_cyan": "✦ Cyan Glow Tracer Loaded",
+  "hud.tacz_nightops.glow_tracer_yellow": "✦ Yellow Glow Tracer Loaded",
+  "hud.tacz_nightops.glow_tracer_red": "✦ Red Glow Tracer Loaded"
 }

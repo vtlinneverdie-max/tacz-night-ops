@@ -1,21 +1,32 @@
 {
   "pack.tacz_nightops.name": "TaCZ：夜戰戰術擴充",
-  "pack.tacz_nightops.desc": "新增高頻爆閃戰術手電與螢光夜光曳光彈配件",
+  "pack.tacz_nightops.desc": "新增戰術手電、高頻爆閃戰術手電與三色螢光夜光曳光彈配件",
+
+  "tacz_nightops.attachment.tactical_flashlight.name": "§aM600 戰術手電筒",
+  "tacz_nightops.attachment.tactical_flashlight.desc": "安裝於雷射導軌槽的標準圓筒戰術槍燈（無爆閃功能）\n§7• 按常亮鍵開關戰術槍燈，直視者可見手電筒亮點\n§8• 結構輕量化，僅具備常駐亮燈模式",
 
   "tacz_nightops.attachment.strobe_flashlight.name": "§bSF-X9 爆閃戰術手電",
-  "tacz_nightops.attachment.strobe_flashlight.desc": "安裝於雷射導軌槽的高流明戰術槍燈（無雷射紅點）\n§7• 按常亮鍵開啟戰術槍燈，直視者可見強光亮點\n§b• 按爆閃鍵釋放 1.5 秒高頻強光，使前方直視的敵人短暫失明",
+  "tacz_nightops.attachment.strobe_flashlight.desc": "安裝於雷射導軌槽的高流明爆閃戰術槍燈\n§7• 按常亮鍵開關戰術槍燈，直視者可見手電筒亮點\n§b• 按爆閃鍵釋放 1.5 秒高頻強光，使前方直視的敵人短暫失明",
 
-  "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§a螢光夜光曳光彈",
-  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "塗覆高亮度冷光磷粉的特種彈頭\n§a• 每發子彈皆帶有高顯眼度螢光彈道與遠距尾跡\n§b• 擊中牆面或地板時留下持續發光的螢光色彈孔",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.name": "§a螢光青綠夜光彈",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer.desc": "塗覆青綠色高亮度冷光磷粉的特種彈頭\n§a• 每發子彈皆帶有高顯眼度青綠螢光彈道與遠距尾跡\n§b• 擊中牆面或地板時留下持續發光的青綠螢光彈孔",
+
+  "tacz_nightops.attachment.ammo_mod_glow_tracer_yellow.name": "§e螢光亮黃夜光彈",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer_yellow.desc": "塗覆亮黃色高亮度冷光磷粉的特種彈頭\n§e• 每發子彈皆帶有高顯眼度亮黃螢光彈道與遠距尾跡\n§6• 擊中牆面或地板時留下持續發光的亮黃螢光彈孔",
+
+  "tacz_nightops.attachment.ammo_mod_glow_tracer_red.name": "§c螢光亮紅夜光彈",
+  "tacz_nightops.attachment.ammo_mod_glow_tracer_red.desc": "塗覆亮紅色高亮度冷光磷粉的特種彈頭\n§c• 每發子彈皆帶有高顯眼度亮紅螢光彈道與遠距尾跡\n§4• 擊中牆面或地板時留下持續發光的亮紅螢光彈孔",
 
   "key.categories.tacz_nightops": "TaCZ：夜戰戰術擴充",
   "key.tacz_nightops.toggle_light": "戰術手電：常亮開關",
-  "key.tacz_nightops.trigger_strobe": "戰術手電：觸發爆閃壓制",
+  "key.tacz_nightops.trigger_strobe": "爆閃手電：觸發爆閃壓制",
 
   "hud.tacz_nightops.light_on": "● 戰術燈：常亮 [%s]",
   "hud.tacz_nightops.light_off": "○ 戰術燈：關閉 [%s]",
   "hud.tacz_nightops.strobe_ready": "⚡ 爆閃壓制：就緒 [%s]",
   "hud.tacz_nightops.strobe_active": "⚡ 爆閃壓制中！(%s)",
   "hud.tacz_nightops.strobe_cooldown": "⏳ 爆閃電容充能 (%s)",
-  "hud.tacz_nightops.glow_tracer_equipped": "✦ 螢光曳光彈已裝填"
+  "hud.tacz_nightops.glow_tracer_cyan": "✦ 螢光青綠夜光彈已裝填",
+  "hud.tacz_nightops.glow_tracer_yellow": "✦ 螢光亮黃夜光彈已裝填",
+  "hud.tacz_nightops.glow_tracer_red": "✦ 螢光亮紅夜光彈已裝填"
 }

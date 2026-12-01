@@ -7,6 +7,7 @@ import io.github.tacz.nightops.network.C2SToggleLightPacket;
 import io.github.tacz.nightops.network.C2STriggerStrobePacket;
 import io.github.tacz.nightops.network.NightOpsNetwork;
 import io.github.tacz.nightops.util.AttachmentHelper;
+import io.github.tacz.nightops.util.AttachmentHelper.TracerVariant;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -21,12 +22,15 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.joml.Vector3f;
 
 @Mod.EventBusSubscriber(modid = TaczNightOps.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class NightOpsClientEvents {
-    private static final DustParticleOptions NEON_TRACER_DUST =
-            new DustParticleOptions(new Vector3f(0.20f, 1.0f, 0.76f), 0.95f);
+    private static final DustParticleOptions DUST_CYAN =
+            new DustParticleOptions(TracerVariant.CYAN.dustColor, 0.95f);
+    private static final DustParticleOptions DUST_YELLOW =
+            new DustParticleOptions(TracerVariant.YELLOW.dustColor, 0.95f);
+    private static final DustParticleOptions DUST_RED =
+            new DustParticleOptions(TracerVariant.RED.dustColor, 0.95f);
 
     // Minimum squared distance from camera (3.2 blocks) before spawning billboard particles so they never block the shooter's sight
     private static final double MIN_PARTICLE_CAM_DIST_SQR = 3.2 * 3.2;
@@ -52,19 +56,17 @@ public final class NightOpsClientEvents {
             spawnClientGlowTracerParticles(mc, mc.level);
         }
 
-        if (mc.screen == null && AttachmentHelper.hasStrobeFlashlight(player)) {
-            while (NightOpsKeyMappings.KEY_TOGGLE_LIGHT.consumeClick()) {
+        boolean hasAnyLight = mc.screen == null && AttachmentHelper.hasAnyFlashlight(player);
+        boolean hasStrobeLight = mc.screen == null && AttachmentHelper.hasStrobeFlashlight(player);
+
+        while (NightOpsKeyMappings.KEY_TOGGLE_LIGHT.consumeClick()) {
+            if (hasAnyLight) {
                 NightOpsNetwork.CHANNEL.sendToServer(new C2SToggleLightPacket());
             }
-            while (NightOpsKeyMappings.KEY_TRIGGER_STROBE.consumeClick()) {
+        }
+        while (NightOpsKeyMappings.KEY_TRIGGER_STROBE.consumeClick()) {
+            if (hasStrobeLight) {
                 NightOpsNetwork.CHANNEL.sendToServer(new C2STriggerStrobePacket());
-            }
-        } else {
-            while (NightOpsKeyMappings.KEY_TOGGLE_LIGHT.consumeClick()) {
-                // drain buffered clicks
-            }
-            while (NightOpsKeyMappings.KEY_TRIGGER_STROBE.consumeClick()) {
-                // drain buffered clicks
             }
         }
     }
@@ -81,16 +83,25 @@ public final class NightOpsClientEvents {
                 Entity owner = bullet.getOwner();
                 if (owner instanceof LivingEntity shooter) {
                     pd.putBoolean("tacz_nightops:checked", true);
-                    if (AttachmentHelper.hasGlowTracer(shooter)) {
-                        pd.putBoolean(AttachmentHelper.BULLET_TAG_GLOW_TRACER, true);
-                        pd.putIntArray(EntityKineticBullet.TRACER_COLOR_OVERRIDER_KEY, new int[]{55, 255, 195, 255});
+                    TracerVariant variant = AttachmentHelper.getGlowTracerVariant(shooter);
+                    if (variant != TracerVariant.NONE) {
+                        pd.putInt(AttachmentHelper.BULLET_TAG_TRACER_VARIANT, variant.id);
+                        pd.putIntArray(EntityKineticBullet.TRACER_COLOR_OVERRIDER_KEY, variant.tracerRgba);
                         pd.putFloat(EntityKineticBullet.TRACER_SIZE_OVERRIDER_KEY, 3.1f);
                     }
                 }
             }
-            if (!pd.getBoolean(AttachmentHelper.BULLET_TAG_GLOW_TRACER)) {
+            TracerVariant variant = TracerVariant.byId(pd.getInt(AttachmentHelper.BULLET_TAG_TRACER_VARIANT));
+            if (variant == TracerVariant.NONE) {
                 continue;
             }
+
+            DustParticleOptions dust = switch (variant) {
+                case YELLOW -> DUST_YELLOW;
+                case RED -> DUST_RED;
+                default -> DUST_CYAN;
+            };
+
             Vec3 pos = bullet.position();
             Vec3 delta = bullet.getDeltaMovement();
             int steps = 3;
@@ -100,13 +111,12 @@ public final class NightOpsClientEvents {
                 double py = pos.y - delta.y * t * 0.6;
                 double pz = pos.z - delta.z * t * 0.6;
 
-                // Skip spawning billboard particles right in front of the player's own face/optic
                 if (camPos.distanceToSqr(px, py, pz) < MIN_PARTICLE_CAM_DIST_SQR) {
                     continue;
                 }
 
-                level.addParticle(NEON_TRACER_DUST, true, px, py, pz, 0.0, 0.0, 0.0);
-                if (i == 0) {
+                level.addParticle(dust, true, px, py, pz, 0.0, 0.0, 0.0);
+                if (i == 0 && variant == TracerVariant.CYAN) {
                     level.addParticle(ParticleTypes.GLOW, true, px, py, pz, 0.0, 0.0, 0.0);
                 }
             }

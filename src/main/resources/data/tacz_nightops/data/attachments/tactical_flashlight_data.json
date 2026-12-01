@@ -1,0 +1,12 @@
+{
+  "weight": 0.2,
+  "ads": {
+    "addend": 0.03
+  },
+  "sneak_inaccuracy": {
+    "multiplier": 0.82
+  },
+  "inaccuracy": {
+    "multiplier": 0.75
+  }
+}

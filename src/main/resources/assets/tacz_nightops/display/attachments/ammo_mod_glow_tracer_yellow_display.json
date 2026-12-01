@@ -1,0 +1,7 @@
+{
+  "slot": "tacz_nightops:attachment/slot/ammo_mod_glow_tracer_yellow_slot",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

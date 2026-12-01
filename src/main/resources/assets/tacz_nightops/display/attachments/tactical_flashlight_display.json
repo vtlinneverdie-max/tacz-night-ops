@@ -1,0 +1,13 @@
+{
+  "slot": "tacz_nightops:attachment/slot/tactical_flashlight_slot",
+  "model": "tacz_nightops:attachment/tactical_flashlight_geo",
+  "texture": "tacz_nightops:attachment/uv/tactical_flashlight",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_b",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  },
+  "lod": {
+    "model": "tacz_nightops:attachment/lod/tactical_flashlight",
+    "texture": "tacz_nightops:attachment/uv/tactical_flashlight"
+  }
+}

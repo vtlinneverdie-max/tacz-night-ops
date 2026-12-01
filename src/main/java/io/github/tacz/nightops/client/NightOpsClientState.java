@@ -23,14 +23,16 @@ public final class NightOpsClientState {
         public final double z;
         public final Direction face;
         public final BlockPos blockPos;
+        public final byte variantId;
         public int ageTicks;
 
-        public GlowHole(double x, double y, double z, Direction face, BlockPos blockPos) {
+        public GlowHole(double x, double y, double z, Direction face, BlockPos blockPos, byte variantId) {
             this.x = x;
             this.y = y;
             this.z = z;
             this.face = face;
             this.blockPos = blockPos.immutable();
+            this.variantId = variantId;
             this.ageTicks = 0;
         }
     }
@@ -78,11 +80,15 @@ public final class NightOpsClientState {
         glarePeakIntensity = Math.max(glarePeakIntensity, Math.min(1.0f, intensity));
     }
 
-    public static synchronized void addGlowBulletHole(double x, double y, double z, Direction face, BlockPos blockPos) {
+    public static synchronized void addGlowBulletHole(double x, double y, double z, Direction face, BlockPos blockPos, byte variantId) {
         while (GLOW_BULLET_HOLES.size() >= MAX_GLOW_HOLES) {
             GLOW_BULLET_HOLES.pollFirst();
         }
-        GLOW_BULLET_HOLES.addLast(new GlowHole(x, y, z, face, blockPos));
+        GLOW_BULLET_HOLES.addLast(new GlowHole(x, y, msgZ(z), face, blockPos, variantId));
+    }
+
+    private static double msgZ(double z) {
+        return z;
     }
 
     public static synchronized Deque<GlowHole> getGlowBulletHoles() {
