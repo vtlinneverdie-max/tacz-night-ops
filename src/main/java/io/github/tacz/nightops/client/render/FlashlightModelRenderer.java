@@ -116,14 +116,14 @@ public final class FlashlightModelRenderer extends RenderStateShard {
         if (strobing) {
             float coneLen = isFirstPerson ? 8.0f : 5.5f;
             float farRadius = isFirstPerson ? 1.35f : 0.95f;
-            drawVolumetricCone(vc, boneMatrix, 0.048f, farRadius, coneLen, 195, 245, 255, 72);
-            drawVolumetricCone(vc, boneMatrix, 0.028f, farRadius * 0.42f, coneLen * 0.72f, 255, 255, 255, 58);
+            drawVolumetricCone(vc, boneMatrix, 0.028f, farRadius, coneLen, 195, 245, 255, 72);
+            drawVolumetricCone(vc, boneMatrix, 0.016f, farRadius * 0.42f, coneLen * 0.72f, 255, 255, 255, 58);
         } else if (isFirstPerson) {
             // Subtle gun-locked beam in first person so inspecting/moving the gun shows the beam following the barrel
-            drawVolumetricCone(vc, boneMatrix, 0.045f, 0.56f, 3.8f, 255, 248, 225, 28);
+            drawVolumetricCone(vc, boneMatrix, 0.027f, 0.56f, 3.8f, 255, 248, 225, 28);
         } else {
             // Gentle atmospheric cone in third person
-            drawVolumetricCone(vc, boneMatrix, 0.045f, 0.44f, 2.6f, 255, 248, 225, 16);
+            drawVolumetricCone(vc, boneMatrix, 0.027f, 0.44f, 2.6f, 255, 248, 225, 16);
         }
 
         // 2. Render camera-facing flashlight glare spot (bright dazzle when pointed toward viewer!)
@@ -203,7 +203,7 @@ public final class FlashlightModelRenderer extends RenderStateShard {
         if (isFirstPerson && dazzle < 0.1f) {
             // Small lit lens rim glow during normal first-person hip/ADS/inspect
             drawEyeBillboardDisc(vc, invSysModelView, cx, cy, cz,
-                    0.045f, 255, 252, 235, strobing ? 190 : 95, 12);
+                    0.029f, 255, 252, 235, strobing ? 190 : 95, 12);
             return;
         }
 
